@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: prefer-header
+abstract: "Parse the HTTP Prefer header and build Preference-Applied, as defined in RFC 7240"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/prefer-header
+license: MIT
+version: 1.0.0
+date-released: "2026-12-29"

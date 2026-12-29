@@ -1,0 +1,51 @@
+[package]
+name = "prefer-header"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Parse the HTTP Prefer header and build Preference-Applied, as defined in RFC 7240"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/prefer-header"
+documentation = "https://docs.rs/prefer-header"
+readme = "README.md"
+keywords = ["http", "prefer", "rfc7240", "header", "axum"]
+categories = ["web-programming", "parser-implementations"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+## Read from and write to `http::HeaderMap`.
+http = ["dep:http"]
+## Use `Preferences` as an extractor in axum 0.8 handlers.
+axum-08 = ["http", "dep:axum-core"]
+
+[dependencies]
+axum-core = { version = "0.5", optional = true }
+http = { version = "1", optional = true }
+
+[dev-dependencies]
+axum = "0.8"
+proptest = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[example]]
+name = "axum"
+required-features = ["axum-08"]
+
+[[test]]
+name = "axum"
+required-features = ["axum-08"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
